@@ -33,7 +33,7 @@ def entropy_target(attribute, positive_value):
         return -1 * ((count_yes / total) * log2((count_yes / total)) +
                       (count_no / total) * log2((count_no / total)))
 
-def calculate_entropy(data,attribute, target, positive_value, entropy_target):
+def calculate_gain(data,attribute, target, positive_value, target_entropy):
     unique = set()
     for i in data:
         unique.add(i.get(attribute))
@@ -74,7 +74,7 @@ target_entropy = entropy_target(target_attribute, positive_value)
 overall_entropy = []
 for line in data[0].keys():
     if line != target_attribute:
-        overall_entropy.append([line, calculate_entropy(data, line, target_attribute, positive_value, target_entropy)])
+        overall_entropy.append([line, calculate_gain(data, line, target_attribute, positive_value, target_entropy)])
     
     
 print(max(overall_entropy))
